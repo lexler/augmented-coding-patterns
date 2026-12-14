@@ -21,7 +21,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'npm run serve',
+    command: 'pnpm run serve',
     url: builtSiteUrl,
     env: { WRANGLER_SEND_METRICS: 'false' },
     reuseExistingServer: !process.env.CI,

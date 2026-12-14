@@ -10,22 +10,22 @@ This is a Next.js 15 static site that displays documentation for augmented codin
 
 ```bash
 # Development
-npm run dev              # Start dev server on http://localhost:3000 (uses Turbopack)
+pnpm run dev             # Start dev server on http://localhost:3000 (uses Turbopack)
 
 # Testing
-npm test                 # Run Jest unit tests (4 suites, 63 tests)
-npm run test:watch       # Run Jest in watch mode
-npm run test:e2e         # Run Playwright smoke tests (5 critical path tests)
-npm run test:e2e:ui      # Run Playwright with UI mode
+pnpm test                # Run Jest unit tests (4 suites, 63 tests)
+pnpm run test:watch      # Run Jest in watch mode
+pnpm run test:e2e        # Run Playwright smoke tests (5 critical path tests)
+pnpm run test:e2e:ui     # Run Playwright with UI mode
 
 # Quality
-npm run lint             # Run ESLint (must have 0 errors, 0 warnings)
-npm run build            # Production build (static export to out/)
-npm start                # Serve production build locally
+pnpm run lint            # Run ESLint (must have 0 errors, 0 warnings)
+pnpm run build           # Production build (static export to out/)
+pnpm start               # Serve production build locally
 
 # Running a single test file
-npx jest path/to/test.test.ts
-npx playwright test path/to/test.spec.ts
+pnpm exec jest path/to/test.test.ts
+pnpm exec playwright test path/to/test.spec.ts
 ```
 
 ## Architecture

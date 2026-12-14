@@ -34,7 +34,7 @@ The home page includes a force-directed graph visualization showing the entire r
 
 ## Validation
 
-A build-time validation step (`npm run validate`) checks that every slug referenced in the graph points to an existing document. Broken references fail the build.
+A build-time validation step (`pnpm run validate`) checks that every slug referenced in the graph points to an existing document. Broken references fail the build.
 
 `relationships.mmd` is the only source of relationships. Frontmatter fields such as `related_patterns` are not read by the site, and a unit test fails if a document declares one.
 

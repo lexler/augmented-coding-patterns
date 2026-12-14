@@ -4,7 +4,7 @@
 // website/lib/video-titles.json. The JSON maps a YouTube video id to its title.
 //
 // Run manually after adding or updating a video link:
-//   npm run fetch:videos
+//   pnpm run fetch:videos
 //
 // Existing entries are preserved on network failure so the build remains
 // reproducible offline.

@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
 The static site is built using:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 This generates the static site in the `out/` directory with:
@@ -45,7 +45,7 @@ This generates the static site in the `out/` directory with:
 
 ### Option 1: Manual Deployment via GitHub UI
 
-1. Build the site: `npm run build`
+1. Build the site: `pnpm run build`
 2. Navigate to the `out/` directory
 3. Push the contents to the `gh-pages` branch
 4. Enable GitHub Pages in repository settings (Settings > Pages)
@@ -73,15 +73,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: website/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: website/package-lock.json
+          cache: 'pnpm'
+          cache-dependency-path: website/pnpm-lock.yaml
       - name: Install dependencies
-        run: cd website && npm ci
+        run: cd website && pnpm install --frozen-lockfile
       - name: Build site
-        run: cd website && npm run build
+        run: cd website && pnpm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -103,7 +106,7 @@ jobs:
 
 ```bash
 # Build the site
-npm run build
+pnpm run build
 
 # Navigate to out directory
 cd out

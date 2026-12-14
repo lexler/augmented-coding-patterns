@@ -35,17 +35,17 @@ Theme — light/dark mode toggle, persisted in localStorage, applied before firs
 
 - Unit tests (Jest) — components, markdown processing, relationship parsing
 - E2E smoke tests (Playwright, Chromium only) — critical navigation paths
-- Relationship validation (`npm run validate`) — ensures all graph references point to existing documents
+- Relationship validation (`pnpm run validate`) — ensures all graph references point to existing documents
 
 ## Commands
 
 From `/website/`:
 
 ```
-npm run dev        Development server (Turbopack)
-npm test           Unit tests
-npm run test:e2e   E2E smoke tests
-npm run lint       ESLint (must be 0 errors, 0 warnings)
-npm run validate   Validate relationship graph
-npm run build      Static export to out/
+pnpm run dev        Development server (Turbopack)
+pnpm test           Unit tests
+pnpm run test:e2e   E2E smoke tests
+pnpm run lint       ESLint (must be 0 errors, 0 warnings)
+pnpm run validate   Validate relationship graph
+pnpm run build      Static export to out/
 ```

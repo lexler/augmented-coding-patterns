@@ -30,6 +30,7 @@ install_node() {
   fi
   ln -sfn -- "$node_home" "$node_current"
   export PATH="$node_current/bin:$PATH"
+  corepack enable pnpm
   node --version
 }
 
@@ -45,12 +46,12 @@ EOF
 }
 
 install_website_dependencies() {
-  (cd "$repo_root/website" && npm ci --no-audit --no-fund)
+  (cd "$repo_root/website" && pnpm install --frozen-lockfile)
 }
 
 missing_playwright_system_packages() {
   local packages
-  packages="$(npx playwright install-deps --dry-run "${playwright_browsers[@]}" |
+  packages="$(pnpm exec playwright install-deps --dry-run "${playwright_browsers[@]}" |
     sed -n 's/.*apt-get install -y --no-install-recommends \([^"]*\).*/\1/p')"
   local package
   for package in $packages; do
@@ -61,9 +62,9 @@ missing_playwright_system_packages() {
 install_playwright_browsers() (
   cd "$repo_root/website"
   if [[ -n $(missing_playwright_system_packages) ]]; then
-    npx playwright install-deps "${playwright_browsers[@]}"
+    pnpm exec playwright install-deps "${playwright_browsers[@]}"
   fi
-  timeout "$playwright_install_limit" npx playwright install "${playwright_browsers[@]}"
+  timeout "$playwright_install_limit" pnpm exec playwright install "${playwright_browsers[@]}"
 )
 
 install_python_tools() {
