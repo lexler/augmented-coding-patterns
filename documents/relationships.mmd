@@ -76,6 +76,10 @@ graph LR
   patterns/poor-persons-skill -->|solves| obstacles/limited-context-window
   patterns/poor-persons-skill -->|solves| obstacles/hallucinations
   patterns/semantic-anchors -->|solves| obstacles/hallucinations
+  patterns/plan-for-easy-review -->|solves| anti-patterns/pr-theatre
+  patterns/plan-for-easy-review -->|solves| obstacles/keeping-up
+  patterns/plan-for-easy-review -->|solves| anti-patterns/big-chunk-working
+  patterns/slice-for-review -->|solves| anti-patterns/pr-theatre
 
   %% Pattern → Pattern relationships (enables, uses, similar, alternative)
   patterns/reference-docs -->|enables| patterns/knowledge-composition
@@ -167,6 +171,10 @@ graph LR
   patterns/mind-dump -->|related| patterns/check-alignment
   patterns/poor-persons-skill -->|related| patterns/semantic-anchors
   patterns/poor-persons-skill -->|related| patterns/extract-knowledge
+  patterns/plan-for-easy-review <-->|similar| patterns/slice-for-review
+  patterns/plan-for-easy-review -->|uses| patterns/semantic-zoom
+  patterns/plan-for-easy-review -->|uses| patterns/knowledge-document
+  patterns/plan-for-easy-review -->|related| patterns/check-alignment
 
   %% Anti-pattern → Obstacle relationships (causes)
   anti-patterns/distracted-agent -->|causes| obstacles/limited-focus
@@ -188,6 +196,7 @@ graph LR
   anti-patterns/cognitive-overload -->|causes| anti-patterns/flying-blind
   anti-patterns/big-chunk-working -->|causes| anti-patterns/flying-blind
   anti-patterns/ai-isolation -->|causes| anti-patterns/ai-slop
+  anti-patterns/pr-theatre -->|causes| anti-patterns/flying-blind
   patterns/shared-canvas -->|solves| anti-patterns/ai-isolation
 
   %% Anti-pattern → Obstacle relationships (related/causes)
@@ -205,3 +214,5 @@ graph LR
   obstacles/black-box-ai -->|causes| anti-patterns/silent-misalignment
   obstacles/keeping-up -->|causes| anti-patterns/flying-blind
   obstacles/keeping-up -->|causes| anti-patterns/big-chunk-working
+  obstacles/keeping-up -->|causes| anti-patterns/pr-theatre
+  obstacles/excess-verbosity -->|causes| anti-patterns/pr-theatre
