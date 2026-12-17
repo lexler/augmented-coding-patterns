@@ -27,13 +27,13 @@ Avoid:
 - Accepting solutions suggested by the agent out of convenience
 - Planning a solution without having the agent check its viability
 
-One frequent question from teams is whether spending time planning as a group is wasteful. After all the pattern asks teams to spend 4-5 team members' time on planning, instead of shipping. However our experience is that a planning session that properly involves the agent makes the implementation and review part trivial. Indeed most planning sessions I've been involved in ended with 5-6 tasks planned in an hour, and all except the last one already had a reviewable PR delivered by the agents in the same time. 
+One frequent question from teams is whether spending time planning as a group is wasteful. After all the pattern asks teams to spend 4-5 team members' time on planning, instead of shipping. However my experience is that a planning session that properly involves the agent makes the implementation and review part trivial. Indeed most planning sessions I've been involved in ended with 5-6 tasks planned in an hour, and all except the last one already had a reviewable PR delivered by the agents in the same time. 
 
-The resulting PRs also tend to be a magnitude shorter: where a typical AI generated PR is 1,000-20,000 lines of code changed, code generated based on collaborative planning sessions tends to be 100-2000 lines of code doing the same work. 
+The resulting PRs also tend to be an order of magnitude shorter: where a typical AI generated PR is 1,000-20,000 lines of code changed, code generated based on collaborative planning sessions tends to be 100-2000 lines of code doing the same work. 
 
 ## Example
 
-I recently worked with a team whose system had sessions with a pre-determined fixed number of users in them. After the team had implemented removing users from the session their next task was to allow people to join in onto the now available seats. 
+I recently worked with a team whose system had sessions with a pre-determined fixed number of users in them. After the team had implemented removing users from the session their next task was to allow people to take the now free seats. 
 
 We just decided to try this pattern with them. After feeling confused by the code we asked the agent to give us an architectural diagram. A class called RemoveUser was sticking out like a sore thumb: it was collaborating with every other class. 
 
