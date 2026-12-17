@@ -16,23 +16,23 @@ From the `/website/` directory:
 
 ```bash
 # Development
-npm run dev                    # Start dev server on port 3000 with Turbopack
+pnpm run dev                   # Start dev server on port 3000 with Turbopack
 
 # Testing
-npm test                       # Run all Jest unit tests
-npm run test:watch            # Jest in watch mode
-npm run test:e2e              # Run Playwright smoke tests
-npx jest path/to/test.test.ts # Run single Jest test file
-npx playwright test path/to/test.spec.ts # Run single Playwright test
+pnpm test                      # Run all Jest unit tests
+pnpm run test:watch           # Jest in watch mode
+pnpm run test:e2e             # Run Playwright smoke tests
+pnpm exec jest path/to/test.test.ts # Run single Jest test file
+pnpm exec playwright test path/to/test.spec.ts # Run single Playwright test
 
 # Quality Checks
-npm run lint                  # Must have 0 errors, 0 warnings
-npm run validate              # Validate relationships graph
+pnpm run lint                 # Must have 0 errors, 0 warnings
+pnpm run validate             # Validate relationships graph
 ../tools/habit-hooks.sh --all # Code-smell sensors with fix guidance (exit 1 = findings)
 
 # Build
-npm run build                 # Create static site in out/ directory
-npm start                     # Serve production build locally
+pnpm run build                # Create static site in out/ directory
+pnpm start                    # Serve production build locally
 ```
 
 ## Rules

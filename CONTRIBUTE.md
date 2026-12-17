@@ -29,7 +29,7 @@ thumbnail with the video's title underneath. After adding or changing a `video`
 URL, regenerate the cached video titles:
 
 ```bash
-cd website && npm run fetch:videos
+cd website && pnpm run fetch:videos
 ```
 
 This updates `website/lib/video-titles.json` (commit it alongside the markdown
@@ -92,7 +92,7 @@ author_id:
 
 **Don't restate the pattern in the example.** An example that paraphrases the Pattern section with a topic attached ("AI writes the feature. A second AI reviews the diff and finds issues.") adds nothing — it reads as filler and teaches nobody. A story that stops short of the specifics fails the same way: "we wrote a throwaway script and found the bug fast" needs the script, or at least what the bug turned out to be.
 
-**Don't declare relationships in frontmatter.** `related_patterns`, `related_anti_patterns` and `related_obstacles` are not read by the site — they carry no relationship type and the interactive map never sees them. `npm test` fails if one appears. Every relationship goes in `relationships.mmd`.
+**Don't declare relationships in frontmatter.** `related_patterns`, `related_anti_patterns` and `related_obstacles` are not read by the site — they carry no relationship type and the interactive map never sees them. `pnpm test` fails if one appears. Every relationship goes in `relationships.mmd`.
 
 ---
 
