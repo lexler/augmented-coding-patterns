@@ -64,6 +64,8 @@ graph LR
   patterns/active-partner -->|solves| anti-patterns/flying-blind
   patterns/feedback-loop -->|solves| anti-patterns/flying-blind
   patterns/constrained-tests -->|solves| anti-patterns/flying-blind
+  patterns/mutation-testing -->|solves| anti-patterns/flying-blind
+  patterns/mutation-testing -->|solves| obstacles/keeping-up
   patterns/slice-for-review -->|solves| obstacles/keeping-up
   patterns/slice-for-review -->|solves| anti-patterns/flying-blind
   patterns/feedback-loop -->|solves| anti-patterns/big-chunk-working
@@ -100,6 +102,9 @@ graph LR
   patterns/ground-rules -->|uses| patterns/knowledge-document
   patterns/show-the-agent-let-it-repeat-automate -->|uses| patterns/extract-knowledge
   patterns/chunking -->|uses| patterns/focused-agent
+  patterns/mutation-testing -->|uses| patterns/feedback-loop
+  patterns/mutation-testing -->|related| patterns/constrained-tests
+  patterns/mutation-testing -->|related| patterns/approved-scenarios
   patterns/approved-scenarios -->|uses| patterns/feedback-loop
   patterns/approved-scenarios -->|uses| patterns/constrained-tests
   patterns/approved-logs -->|uses| patterns/constrained-tests
