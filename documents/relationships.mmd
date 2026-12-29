@@ -80,6 +80,7 @@ graph LR
   patterns/plan-for-easy-review -->|solves| obstacles/keeping-up
   patterns/plan-for-easy-review -->|solves| anti-patterns/big-chunk-working
   patterns/slice-for-review -->|solves| anti-patterns/looks-good-to-me
+  patterns/phased-delivery -->|solves| anti-patterns/green-but-unconnected
 
   %% Pattern → Pattern relationships (enables, uses, similar, alternative)
   patterns/reference-docs -->|enables| patterns/knowledge-composition
@@ -210,6 +211,7 @@ graph LR
 
   %% Obstacle → Anti-pattern relationships (related)
   obstacles/obedient-contractor -->|related| anti-patterns/silent-misalignment
+  obstacles/obedient-contractor -->|causes| anti-patterns/green-but-unconnected
   obstacles/compliance-bias -->|causes| anti-patterns/silent-misalignment
   obstacles/black-box-ai -->|causes| anti-patterns/silent-misalignment
   obstacles/keeping-up -->|causes| anti-patterns/flying-blind
